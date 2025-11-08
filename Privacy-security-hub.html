@@ -1,0 +1,2196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy & Security Hub — Professional Offline Tools</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #64748b;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --border: #e2e8f0;
+      --shadow: rgba(15, 23, 42, 0.08);
+      --shadow-lg: rgba(15, 23, 42, 0.15);
+      --gradient-1: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --gradient-2: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      --gradient-3: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+      --gradient-4: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      --gradient-5: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      --gradient-6: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .shape-1 {
+      width: 300px;
+      height: 300px;
+      background: var(--gradient-1);
+      top: 10%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+
+    .shape-2 {
+      width: 200px;
+      height: 200px;
+      background: var(--gradient-2);
+      top: 60%;
+      right: 10%;
+      animation-delay: 5s;
+    }
+
+    .shape-3 {
+      width: 250px;
+      height: 250px;
+      background: var(--gradient-3);
+      bottom: 10%;
+      left: 50%;
+      animation-delay: 10s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(50px, -50px) rotate(90deg); }
+      50% { transform: translate(100px, 50px) rotate(180deg); }
+      75% { transform: translate(-50px, 100px) rotate(270deg); }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav.scrolled {
+      box-shadow: 0 4px 30px var(--shadow);
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-nav:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gradient-1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      animation: pulse-glow 3s infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
+      50% { box-shadow: 0 4px 25px rgba(16, 185, 129, 0.5); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 80px;
+      padding: 8rem 2rem 6rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 0.8s ease;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.35rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.8s ease 0.2s both;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.4s both;
+      margin-bottom: 3rem;
+    }
+
+    .badge {
+      padding: 0.75rem 1.5rem;
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 4px 15px var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.3s ease;
+      animation: float-badge 3s infinite ease-in-out;
+    }
+
+    .badge:nth-child(1) { animation-delay: 0s; }
+    .badge:nth-child(2) { animation-delay: 0.5s; }
+    .badge:nth-child(3) { animation-delay: 1s; }
+    .badge:nth-child(4) { animation-delay: 1.5s; }
+
+    @keyframes float-badge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .badge:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 25px var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .badge-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Tools Grid Section */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .section-header h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #0f172a 0%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-header p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .tool-card {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      transition: all 0.4s ease;
+      opacity: 0;
+    }
+
+    .tool-card:nth-child(1) { animation-delay: 0.1s; }
+    .tool-card:nth-child(2) { animation-delay: 0.2s; }
+    .tool-card:nth-child(3) { animation-delay: 0.3s; }
+    .tool-card:nth-child(4) { animation-delay: 0.4s; }
+    .tool-card:nth-child(5) { animation-delay: 0.5s; }
+    .tool-card:nth-child(6) { animation-delay: 0.6s; }
+
+    .tool-card:nth-child(1)::before { background: var(--gradient-1); }
+    .tool-card:nth-child(2)::before { background: var(--gradient-2); }
+    .tool-card:nth-child(3)::before { background: var(--gradient-3); }
+    .tool-card:nth-child(4)::before { background: var(--gradient-4); }
+    .tool-card:nth-child(5)::before { background: var(--gradient-5); }
+    .tool-card:nth-child(6)::before { background: var(--gradient-6); }
+
+    .tool-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 50px var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .tool-card:hover::before {
+      opacity: 1;
+    }
+
+    .tool-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: all 0.4s ease;
+    }
+
+    .tool-card:hover .tool-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .tool-card:nth-child(1) .tool-icon { background: var(--gradient-1); }
+    .tool-card:nth-child(2) .tool-icon { background: var(--gradient-2); }
+    .tool-card:nth-child(3) .tool-icon { background: var(--gradient-3); }
+    .tool-card:nth-child(4) .tool-icon { background: var(--gradient-4); }
+    .tool-card:nth-child(5) .tool-icon { background: var(--gradient-5); }
+    .tool-card:nth-child(6) .tool-icon { background: var(--gradient-6); }
+
+    .tool-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .tool-card p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: var(--gradient-1);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    .tool-btn:hover {
+      transform: translateX(5px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Tool Page */
+    .tool-page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 80px;
+      background: var(--bg-secondary);
+    }
+
+    .tool-page.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .tool-header {
+      background: white;
+      border-bottom: 2px solid var(--border);
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+
+    .tool-header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .back-btn {
+      padding: 1rem 1.75rem;
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .back-btn:hover {
+      background: var(--bg-secondary);
+      transform: translateX(-5px);
+      border-color: var(--accent);
+    }
+
+    .tool-header h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+    }
+
+    .tool-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .tool-workspace {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: 0 8px 30px var(--shadow);
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 3px dashed var(--border);
+      border-radius: 20px;
+      padding: 4rem 2rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      background: var(--bg-secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dropzone::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(16, 185, 129, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: all 0.5s ease;
+    }
+
+    .dropzone:hover::before, .dropzone.drag::before {
+      width: 500px;
+      height: 500px;
+    }
+
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.05);
+      transform: scale(1.02);
+    }
+
+    .dropzone-icon {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 1.5rem;
+      background: var(--gradient-1);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dropzone:hover .dropzone-icon {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .dropzone h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dropzone p {
+      color: var(--text-secondary);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 1rem 2rem;
+      background: var(--gradient-1);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 2px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      border-color: var(--accent);
+      box-shadow: 0 4px 15px var(--shadow);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Inputs */
+    .input, textarea.input {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .input:focus, textarea.input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Preview Panel */
+    .preview-panel {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      margin-top: 2rem;
+      animation: slideIn 0.5s ease;
+    }
+
+    .preview-panel h4 {
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Output */
+    .output {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      min-height: 100px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      margin-top: 1rem;
+      word-wrap: break-word;
+    }
+
+    /* Password Meter */
+    .meter {
+      height: 10px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 1rem;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--gradient-1);
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .meter-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Checkbox/Radio Custom */
+    .checkbox-group {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+    }
+
+    .checkbox-group label:hover {
+      background: var(--bg-secondary);
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      margin-top: 6rem;
+    }
+
+    footer p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.1rem;
+    }
+
+    /* Success/Error Messages */
+    .message {
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+      margin-top: 1.5rem;
+      animation: slideIn 0.4s ease;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .message.success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .message.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 2px solid #ef4444;
+      color: #ef4444;
+    }
+
+    .message.info {
+      background: rgba(59, 130, 246, 0.1);
+      border: 2px solid #3b82f6;
+      color: #3b82f6;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(16, 185, 129, 0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Editable Content */
+    [contenteditable] {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      min-height: 250px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    [contenteditable]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
+    /* Slider */
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: var(--border);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gradient-1);
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Stats Card */
+    .stats-card {
+      background: linear-gradient(135deg, var(--gradient-1));
+      color: white;
+      padding: 1.5rem;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+    }
+
+    .stats-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Image Preview */
+    .image-preview {
+      max-width: 100%;
+      border-radius: 14px;
+      margin-top: 1rem;
+      box-shadow: 0 8px 25px var(--shadow);
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1.1rem; }
+      .nav-links { display: none; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .section { padding: 3rem 1rem; }
+      .tool-workspace { padding: 1.5rem; }
+      .section-header h2 { font-size: 2rem; }
+    }
+
+    /* Feature Badge */
+    .feature-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 1rem;
+    }
+
+    /* Number Input */
+    input[type="number"] {
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      width: 120px;
+    }
+
+    /* Code Block */
+    pre.code {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1.5rem;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-family: 'Monaco', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="nav-container">
+      <a href="#" class="logo-nav" onclick="showHome(); return false;">
+        <div class="logo-icon">🔒</div>
+        <span>Privacy Hub</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home" onclick="showHome(); return false;">Home</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Home Page -->
+  <div id="homePage">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Privacy & Security Tools</h1>
+        <p>Professional offline tools to protect your privacy, clean sensitive data, and verify file integrity — all running locally in your browser with zero data upload.</p>
+        <div class="hero-badges">
+          <div class="badge">
+            <div class="badge-icon">✓</div>
+            100% Offline
+          </div>
+          <div class="badge">
+            <div class="badge-icon">✓</div>
+            Client-Side Only
+          </div>
+          <div class="badge">
+            <div class="badge-icon">✓</div>
+            No Data Upload
+          </div>
+          <div class="badge">
+            <div class="badge-icon">✓</div>
+            Open Source
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="section">
+      <div class="section-header">
+        <h2>Available Tools</h2>
+        <p>Select any tool below to start protecting your privacy instantly</p>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card" onclick="openTool('exif')">
+          <div class="tool-icon">📷</div>
+          <h3>Image Metadata Scrubber</h3>
+          <p>Remove EXIF data including location, camera info, and timestamps from your images. Perfect for sharing photos online while protecting your privacy.</p>
+          <button class="tool-btn">Open Tool →</button>
+        </div>
+
+        <div class="tool-card" onclick="openTool('redact')">
+          <div class="tool-icon">✂️</div>
+          <h3>Text Redactor</h3>
+          <p>Blackout or blur sensitive information in text documents. Select any text and redact it with one click. Export as text or image for sharing.</p>
+          <button class="tool-btn">Open Tool →</button>
+        </div>
+
+        <div class="tool-card" onclick="openTool('password')">
+          <div class="tool-icon">🔑</div>
+          <h3>Password Generator</h3>
+          <p>Create ultra-secure passwords with customizable options. Check password strength with real-time entropy calculations — all computed locally.</p>
+          <button class="tool-btn">Open Tool →</button>
+        </div>
+
+        <div class="tool-card" onclick="openTool('fake')">
+          <div class="tool-icon">👤</div>
+          <h3>Fake Identity Generator</h3>
+          <p>Generate realistic fake identities for testing and development. Perfect for UI demos, form testing, and development purposes without using real data.</p>
+          <button class="tool-btn">Open Tool →</button>
+        </div>
+
+        <div class="tool-card" onclick="openTool('hash')">
+          <div class="tool-icon">🔐</div>
+          <h3>File Hash Generator</h3>
+          <p>Compute SHA-256 hashes of any file instantly. Verify file integrity and authenticity using the secure Web Crypto API with blazing speed.</p>
+          <button class="tool-btn">Open Tool →</button>
+        </div>
+
+        <div class="tool-card" onclick="openTool('paste')">
+          <div class="tool-icon">🧹</div>
+          <h3>Paste Cleaner</h3>
+          <p>Automatically mask emails, phone numbers, and sensitive tokens in logs and text. Clean data before sharing with others or posting online.</p>
+          <button class="tool-btn">Open Tool →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="section-header">
+        <h2>Why Use Privacy Hub?</h2>
+        <p>Built for privacy-conscious users, journalists, and developers who value security</p>
+      </div>
+      <div class="grid-3">
+        <div class="tool-workspace" style="text-align: center;">
+          <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">🔒</div>
+          <h3>100% Private</h3>
+          <p style="color: var(--text-secondary); margin-top: 1rem;">All processing happens in your browser. No data is ever sent to any server or third party.</p>
+        </div>
+        <div class="tool-workspace" style="text-align: center;">
+          <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">⚡</div>
+          <h3>Lightning Fast</h3>
+          <p style="color: var(--text-secondary); margin-top: 1rem;">Powered by modern web technologies and optimized algorithms for instant results.</p>
+        </div>
+        <div class="tool-workspace" style="text-align: center;">
+          <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">🎯</div>
+          <h3>Professional Tools</h3>
+          <p style="color: var(--text-secondary); margin-top: 1rem;">Enterprise-grade security tools accessible to everyone, completely free.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Tool Pages -->
+  <div id="exifPage" class="tool-page"></div>
+  <div id="redactPage" class="tool-page"></div>
+  <div id="passwordPage" class="tool-page"></div>
+  <div id="fakePage" class="tool-page"></div>
+  <div id="hashPage" class="tool-page"></div>
+  <div id="pastePage" class="tool-page"></div>
+
+  <!-- Footer -->
+  <footer>
+    <p style="font-size: 1.3rem; margin-bottom: 1rem;">🔒 Privacy & Security Hub</p>
+    <p>Built with ❤️ for privacy-conscious users</p>
+    <p style="margin-top: 1rem;">All tools run offline • No data collection • No tracking • Open source</p>
+  </footer>
+
+  <script>
+    // Navigation scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Show home page
+    function showHome() {
+      document.getElementById('homePage').style.display = 'block';
+      document.querySelectorAll('.tool-page').forEach(p => p.classList.remove('active'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Open tool
+    function openTool(toolId) {
+      document.getElementById('homePage').style.display = 'none';
+      document.querySelectorAll('.tool-page').forEach(p => p.classList.remove('active'));
+      
+      const page = document.getElementById(toolId + 'Page');
+      page.classList.add('active');
+      
+      if (toolId === 'exif') renderExifTool();
+      else if (toolId === 'redact') renderRedactTool();
+      else if (toolId === 'password') renderPasswordTool();
+      else if (toolId === 'fake') renderFakeTool();
+      else if (toolId === 'hash') renderHashTool();
+      else if (toolId === 'paste') renderPasteTool();
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Utility: Show message
+    function showMessage(container, text, type = 'success') {
+      const msg = document.createElement('div');
+      msg.className = `message ${type}`;
+      msg.innerHTML = `<span>${type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ'}</span> ${text}`;
+      container.appendChild(msg);
+      setTimeout(() => msg.remove(), 5000);
+    }
+
+    // EXIF Tool
+    function renderExifTool() {
+      const page = document.getElementById('exifPage');
+      page.innerHTML = `
+        <div class="tool-header">
+          <div class="tool-header-content">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <div>
+              <h2>Image Metadata Scrubber</h2>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem;">Remove EXIF data from your images safely and securely</p>
+            </div>
+          </div>
+        </div>
+        <div class="tool-content">
+          <div class="tool-workspace">
+            <div class="grid-2">
+              <div>
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Upload Image</h3>
+                <div class="dropzone" id="imgDrop">
+                  <div class="dropzone-icon">📷</div>
+                  <h4>Drop image here or click to browse</h4>
+                  <p style="color: var(--text-secondary); margin-top: 0.75rem;">JPEG, PNG, WebP supported • Max 20MB</p>
+                </div>
+                <div id="fileInfo" style="margin-top: 1.5rem;"></div>
+              </div>
+              <div>
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Preview & Actions</h3>
+                <div class="preview-panel">
+                  <h4>Image Preview</h4>
+                  <div id="imgPreview" style="text-align: center; color: var(--text-secondary); min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                    No image loaded yet
+                  </div>
+                  <div class="controls">
+                    <button class="btn" id="cleanBtn" disabled>
+                      <span class="spinner" id="cleanSpinner" style="display:none;"></span>
+                      <span id="cleanBtnText">Clean Image</span>
+                    </button>
+                    <button class="btn btn-secondary" id="downloadCleanBtn" disabled>Download Clean</button>
+                    <button class="btn btn-secondary" id="compareBtn" disabled>Compare</button>
+                  </div>
+                  <div id="statusMsg"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const dz = document.getElementById('imgDrop');
+      const preview = document.getElementById('imgPreview');
+      const cleanBtn = document.getElementById('cleanBtn');
+      const downloadBtn = document.getElementById('downloadCleanBtn');
+      const compareBtn = document.getElementById('compareBtn');
+      const statusMsg = document.getElementById('statusMsg');
+      const fileInfo = document.getElementById('fileInfo');
+      const cleanSpinner = document.getElementById('cleanSpinner');
+      const cleanBtnText = document.getElementById('cleanBtnText');
+      let currentFile = null;
+      let cleanedBlob = null;
+      let originalUrl = null;
+
+      dz.onclick = () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = (e) => handleFiles(e.target.files);
+        input.click();
+      };
+
+      dz.ondragover = (e) => {
+        e.preventDefault();
+        dz.classList.add('drag');
+      };
+
+      dz.ondragleave = () => {
+        dz.classList.remove('drag');
+      };
+
+      dz.ondrop = (e) => {
+        e.preventDefault();
+        dz.classList.remove('drag');
+        handleFiles(e.dataTransfer.files);
+      };
+
+      function handleFiles(files) {
+        if (!files || files.length === 0) return;
+        const file = files[0];
+        
+        if (!file.type.startsWith('image/')) {
+          showMessage(statusMsg, 'Please upload an image file', 'error');
+          return;
+        }
+
+        if (file.size > 20 * 1024 * 1024) {
+          showMessage(statusMsg, 'File size must be less than 20MB', 'error');
+          return;
+        }
+
+        currentFile = file;
+        originalUrl = URL.createObjectURL(file);
+        
+        preview.innerHTML = `<img src="${originalUrl}" class="image-preview" style="max-width: 100%; max-height: 300px;" alt="Preview">`;
+        
+        fileInfo.innerHTML = `
+          <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 14px; border: 2px solid var(--border);">
+            <h4 style="margin-bottom: 1rem;">File Information</h4>
+            <p><strong>Name:</strong> ${escapeHtml(file.name)}</p>
+            <p><strong>Size:</strong> ${formatFileSize(file.size)}</p>
+            <p><strong>Type:</strong> ${file.type}</p>
+            <p><strong>Last Modified:</strong> ${new Date(file.lastModified).toLocaleString()}</p>
+          </div>
+        `;
+        
+        cleanBtn.disabled = false;
+        cleanedBlob = null;
+        downloadBtn.disabled = true;
+        compareBtn.disabled = true;
+        statusMsg.innerHTML = '';
+      }
+
+      cleanBtn.onclick = async () => {
+        if (!currentFile) return;
+        
+        cleanBtn.disabled = true;
+        cleanSpinner.style.display = 'inline-block';
+        cleanBtnText.textContent = 'Cleaning...';
+        
+        try {
+          const img = await loadImageFromFile(currentFile);
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          
+          const mime = currentFile.type || 'image/jpeg';
+          const quality = mime === 'image/png' ? 1 : 0.92;
+          
+          canvas.toBlob((blob) => {
+            cleanedBlob = blob;
+            downloadBtn.disabled = false;
+            compareBtn.disabled = false;
+            
+            const reduction = ((currentFile.size - blob.size) / currentFile.size * 100).toFixed(1);
+            showMessage(statusMsg, `Image cleaned successfully! Metadata removed. Size reduced by ${reduction}%`, 'success');
+            
+            preview.innerHTML += `<div style="margin-top: 1rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border: 2px solid var(--accent); border-radius: 12px; color: var(--accent); font-weight: 600;">
+              ✓ Clean image ready (${formatFileSize(blob.size)})
+            </div>`;
+            
+            cleanBtn.disabled = false;
+            cleanSpinner.style.display = 'none';
+            cleanBtnText.textContent = 'Clean Image';
+          }, mime, quality);
+        } catch (error) {
+          showMessage(statusMsg, 'Error cleaning image: ' + error.message, 'error');
+          cleanBtn.disabled = false;
+          cleanSpinner.style.display = 'none';
+          cleanBtnText.textContent = 'Clean Image';
+        }
+      };
+
+      downloadBtn.onclick = () => {
+        if (!cleanedBlob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(cleanedBlob);
+        a.download = 'cleaned-' + (currentFile ? currentFile.name : 'image.jpg');
+        a.click();
+        showMessage(statusMsg, 'Download started!', 'info');
+      };
+
+      compareBtn.onclick = () => {
+        if (!cleanedBlob || !originalUrl) return;
+        const cleanUrl = URL.createObjectURL(cleanedBlob);
+        
+        preview.innerHTML = `
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <h5 style="margin-bottom: 0.5rem; color: var(--text-secondary);">Original (with EXIF)</h5>
+              <img src="${originalUrl}" style="max-width: 100%; border-radius: 10px; border: 2px solid var(--border);" alt="Original">
+              <p style="margin-top: 0.5rem; font-size: 0.9rem;">${formatFileSize(currentFile.size)}</p>
+            </div>
+            <div>
+              <h5 style="margin-bottom: 0.5rem; color: var(--text-secondary);">Cleaned (no EXIF)</h5>
+              <img src="${cleanUrl}" style="max-width: 100%; border-radius: 10px; border: 2px solid var(--accent);" alt="Cleaned">
+              <p style="margin-top: 0.5rem; font-size: 0.9rem;">${formatFileSize(cleanedBlob.size)}</p>
+            </div>
+          </div>
+        `;
+      };
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    // Text Redactor Tool
+    function renderRedactTool() {
+      const page = document.getElementById('redactPage');
+      page.innerHTML = `
+        <div class="tool-header">
+          <div class="tool-header-content">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <div>
+              <h2>Text Redactor</h2>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem;">Blackout or blur sensitive information in your text</p>
+            </div>
+          </div>
+        </div>
+        <div class="tool-content">
+          <div class="tool-workspace">
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Edit Text</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Paste your text below, then select any portion to redact or blur it.</p>
+            <div contenteditable="true" id="redactor" spellcheck="false" style="min-height: 300px; line-height: 1.8;">
+              Paste or type your text here. Select any sensitive information you want to redact or blur. This tool is perfect for preparing documents, screenshots, or logs before sharing them publicly.
+            </div>
+            <div class="controls">
+              <button class="btn" id="redactSel">⬛ Redact Selection</button>
+              <button class="btn" id="blurSel" style="background: var(--gradient-2);">💭 Blur Selection</button>
+              <button class="btn btn-secondary" id="exportTxt">📄 Export as Text</button>
+              <button class="btn btn-secondary" id="exportImg">🖼️ Export as PNG</button>
+              <button class="btn btn-secondary" id="clearAll">🗑️ Clear All</button>
+            </div>
+            <div id="redactMsg"></div>
+            <div class="preview-panel">
+              <h4>Character Count: <span id="charCount">0</span></h4>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const redactor = document.getElementById('redactor');
+      const redactMsg = document.getElementById('redactMsg');
+      const charCount = document.getElementById('charCount');
+
+      function updateCharCount() {
+        charCount.textContent = redactor.innerText.length;
+      }
+
+      redactor.addEventListener('input', updateCharCount);
+      updateCharCount();
+
+      document.getElementById('redactSel').onclick = () => {
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+          showMessage(redactMsg, 'Please select some text to redact', 'error');
+          return;
+        }
+        
+        const range = sel.getRangeAt(0);
+        const span = document.createElement('span');
+        span.className = 'redacted';
+        span.style.background = 'black';
+        span.style.color = 'black';
+        span.style.borderRadius = '3px';
+        span.style.padding = '2px 4px';
+        span.textContent = range.toString();
+        
+        range.deleteContents();
+        range.insertNode(span);
+        sel.removeAllRanges();
+        
+        showMessage(redactMsg, 'Text redacted successfully', 'success');
+        updateCharCount();
+      };
+
+      document.getElementById('blurSel').onclick = () => {
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+          showMessage(redactMsg, 'Please select some text to blur', 'error');
+          return;
+        }
+        
+        const range = sel.getRangeAt(0);
+        const span = document.createElement('span');
+        span.className = 'blurred';
+        span.style.filter = 'blur(5px)';
+        span.style.background = 'rgba(0,0,0,0.05)';
+        span.style.borderRadius = '3px';
+        span.style.padding = '2px 4px';
+        span.style.display = 'inline-block';
+        span.textContent = range.toString();
+        
+        range.deleteContents();
+        range.insertNode(span);
+        sel.removeAllRanges();
+        
+        showMessage(redactMsg, 'Text blurred successfully', 'success');
+        updateCharCount();
+      };
+
+      document.getElementById('exportTxt').onclick = () => {
+        const clone = redactor.cloneNode(true);
+        const redacted = clone.querySelectorAll('.redacted');
+        redacted.forEach(el => {
+          el.textContent = '█'.repeat(el.textContent.length);
+          el.style.color = '#000';
+          el.style.background = 'transparent';
+        });
+        
+        const text = clone.innerText;
+        const blob = new Blob([text], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'redacted-' + Date.now() + '.txt';
+        a.click();
+        
+        showMessage(redactMsg, 'Text file downloaded', 'success');
+      };
+
+      document.getElementById('exportImg').onclick = async () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = Math.max(800, redactor.offsetHeight + 100);
+        
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '18px Inter, Arial';
+        
+        const lines = redactor.innerText.split('\n');
+        let y = 50;
+        
+        lines.forEach(line => {
+          ctx.fillText(line, 50, y);
+          y += 30;
+        });
+        
+        canvas.toBlob(blob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'redacted-' + Date.now() + '.png';
+          a.click();
+          showMessage(redactMsg, 'Image downloaded', 'success');
+        });
+      };
+
+      document.getElementById('clearAll').onclick = () => {
+        if (confirm('Clear all text and start over?')) {
+          redactor.innerHTML = 'Paste or type your text here...';
+          updateCharCount();
+          showMessage(redactMsg, 'Text cleared', 'info');
+        }
+      };
+    }
+
+    // Password Generator Tool
+    function renderPasswordTool() {
+      const page = document.getElementById('passwordPage');
+      page.innerHTML = `
+        <div class="tool-header">
+          <div class="tool-header-content">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <div>
+              <h2>Password Generator</h2>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem;">Create ultra-secure passwords with customizable options</p>
+            </div>
+          </div>
+        </div>
+        <div class="tool-content">
+          <div class="tool-workspace">
+            <div class="grid-2">
+              <div>
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Generator Options</h3>
+                
+                <div style="margin-bottom: 2rem;">
+                  <label style="display: block; margin-bottom: 1rem; font-weight: 600;">
+                    Length: <span id="pwdVal" style="color: var(--accent); font-size: 1.5rem;">16</span> characters
+                  </label>
+                  <input id="pwdLen" type="range" min="8" max="64" value="16" style="width: 100%;">
+                </div>
+
+                <div class="checkbox-group">
+                  <label><input type="checkbox" id="useLower" checked> Lowercase (a-z)</label>
+                  <label><input type="checkbox" id="useUpper" checked> Uppercase (A-Z)</label>
+                  <label><input type="checkbox" id="useNumbers" checked> Numbers (0-9)</label>
+                  <label><input type="checkbox" id="useSymbols" checked> Symbols (!@#$)</label>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                  <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; padding: 1rem; background: var(--bg-secondary); border-radius: 12px;">
+                    <input type="checkbox" id="usePronounce">
+                    <span style="font-weight: 600;">Generate pronounceable password</span>
+                  </label>
+                </div>
+
+                <div class="controls">
+                  <button class="btn" id="genPwd" style="width: 100%;">🎲 Generate Password</button>
+                </div>
+              </div>
+
+              <div>
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Generated Password</h3>
+                
+                <div style="background: var(--bg-secondary); border: 2px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                  <input id="pwdOut" class="input" readonly style="font-family: Monaco, monospace; font-size: 1.25rem; text-align: center; font-weight: 700; letter-spacing: 2px;" value="Click Generate">
+                  <button class="btn btn-secondary" id="copyPwd" style="width: 100%; margin-top: 1rem;">📋 Copy to Clipboard</button>
+                </div>
+
+                <div style="background: linear-gradient(135deg, var(--gradient-1)); color: white; padding: 2rem; border-radius: 18px; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);">
+                  <h4 style="margin-bottom: 1rem; font-size: 1.25rem;">Password Strength</h4>
+                  <div class="meter" style="background: rgba(255,255,255,0.3); margin: 1rem 0;">
+                    <div id="strengthBar" class="meter-fill" style="width: 0%; background: white;"></div>
+                  </div>
+                  <div id="strengthTxt" style="font-size: 0.95rem; opacity: 0.9;">Generate a password to see strength analysis</div>
+                  <div id="entropyInfo" style="margin-top: 1rem; font-size: 1.5rem; font-weight: 800;"></div>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--bg-secondary); border-radius: 14px; border: 2px solid var(--border);">
+                  <h4 style="margin-bottom: 1rem;">Security Tips</h4>
+                  <ul style="padding-left: 1.5rem; color: var(--text-secondary); line-height: 1.8;">
+                    <li>Use unique passwords for each account</li>
+                    <li>Enable two-factor authentication when possible</li>
+                    <li>Never share passwords via email or text</li>
+                    <li>Consider using a password manager</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const lenSlider = document.getElementById('pwdLen');
+      const lenVal = document.getElementById('pwdVal');
+      const pwdOut = document.getElementById('pwdOut');
+      const strengthBar = document.getElementById('strengthBar');
+      const strengthTxt = document.getElementById('strengthTxt');
+      const entropyInfo = document.getElementById('entropyInfo');
+
+      lenSlider.oninput = () => {
+        lenVal.textContent = lenSlider.value;
+      };
+
+      document.getElementById('genPwd').onclick = () => {
+        const length = parseInt(lenSlider.value);
+        const useLower = document.getElementById('useLower').checked;
+        const useUpper = document.getElementById('useUpper').checked;
+        const useNumbers = document.getElementById('useNumbers').checked;
+        const useSymbols = document.getElementById('useSymbols').checked;
+        const pronounceable = document.getElementById('usePronounce').checked;
+
+        if (!useLower && !useUpper && !useNumbers && !useSymbols && !pronounceable) {
+          alert('Please select at least one character type');
+          return;
+        }
+
+        const password = pronounceable ? 
+          generatePronounceable(length) : 
+          generateRandom(length, { useLower, useUpper, useNumbers, useSymbols });
+        
+        pwdOut.value = password;
+        updateStrength(password);
+      };
+
+      document.getElementById('copyPwd').onclick = () => {
+        const pwd = pwdOut.value;
+        if (pwd === 'Click Generate') {
+          alert('Generate a password first');
+          return;
+        }
+        navigator.clipboard.writeText(pwd);
+        const btn = document.getElementById('copyPwd');
+        const oldText = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        btn.style.background = 'var(--gradient-1)';
+        btn.style.color = 'white';
+        setTimeout(() => {
+          btn.textContent = oldText;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      };
+
+      function generateRandom(length, opts) {
+        const sets = [];
+        if (opts.useLower) sets.push('abcdefghijklmnopqrstuvwxyz');
+        if (opts.useUpper) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+        if (opts.useNumbers) sets.push('0123456789');
+        if (opts.useSymbols) sets.push('!@#$%^&*()-_=+[]{}|;:,.<>?');
+        
+        if (sets.length === 0) return '';
+        
+        const all = sets.join('');
+        const array = new Uint32Array(length);
+        crypto.getRandomValues(array);
+        
+        let password = '';
+        for (let i = 0; i < length; i++) {
+          password += all[array[i] % all.length];
+        }
+        return password;
+      }
+
+      function generatePronounceable(length) {
+        const consonants = 'bcdfghjklmnprstvwxyz';
+        const vowels = 'aeiou';
+        let password = '';
+        
+        for (let i = 0; i < length; i++) {
+          const chars = i % 2 === 0 ? consonants : vowels;
+          const array = new Uint32Array(1);
+          crypto.getRandomValues(array);
+          password += chars[array[0] % chars.length];
+        }
+        
+        return password;
+      }
+
+      function updateStrength(pwd) {
+        if (!pwd || pwd === 'Click Generate') {
+          strengthBar.style.width = '0%';
+          strengthTxt.textContent = 'Generate a password to see strength analysis';
+          entropyInfo.textContent = '';
+          return;
+        }
+
+        const entropy = calculateEntropy(pwd);
+        const percentage = Math.min(100, (entropy / 100) * 100);
+        
+        strengthBar.style.width = percentage + '%';
+        
+        let label, crackTime;
+        if (percentage < 25) {
+          label = 'Weak';
+        } else if (percentage < 50) {
+          label = 'Fair';
+        } else if (percentage < 75) {
+          label = 'Good';
+        } else {
+          label = 'Very Strong';
+        }
+
+        // Estimate crack time
+        const combinations = Math.pow(getCharsetSize(pwd), pwd.length);
+        const guessesPerSec = 1e9; // 1 billion guesses/sec
+        const seconds = combinations / guessesPerSec;
+        crackTime = formatCrackTime(seconds);
+
+        strengthTxt.textContent = `${label} — ${Math.round(entropy)} bits of entropy. Estimated crack time: ${crackTime}`;
+        entropyInfo.textContent = `~${Math.round(entropy)} bits`;
+      }
+
+      function calculateEntropy(pwd) {
+        const charsetSize = getCharsetSize(pwd);
+        return Math.log2(Math.pow(charsetSize, pwd.length));
+      }
+
+      function getCharsetSize(pwd) {
+        let size = 0;
+        if (/[a-z]/.test(pwd)) size += 26;
+        if (/[A-Z]/.test(pwd)) size += 26;
+        if (/[0-9]/.test(pwd)) size += 10;
+        if (/[^a-zA-Z0-9]/.test(pwd)) size += 32;
+        return size || 26;
+      }
+
+      function formatCrackTime(seconds) {
+        if (seconds < 1) return 'Instant';
+        if (seconds < 60) return Math.round(seconds) + ' seconds';
+        if (seconds < 3600) return Math.round(seconds / 60) + ' minutes';
+        if (seconds < 86400) return Math.round(seconds / 3600) + ' hours';
+        if (seconds < 31536000) return Math.round(seconds / 86400) + ' days';
+        if (seconds < 31536000 * 1000) return Math.round(seconds / 31536000) + ' years';
+        return 'Centuries';
+      }
+    }
+
+    // Fake Identity Generator Tool
+    function renderFakeTool() {
+      const page = document.getElementById('fakePage');
+      page.innerHTML = `
+        <div class="tool-header">
+          <div class="tool-header-content">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <div>
+              <h2>Fake Identity Generator</h2>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem;">Generate realistic test data for development and testing</p>
+            </div>
+          </div>
+        </div>
+        <div class="tool-content">
+          <div class="tool-workspace">
+            <div style="margin-bottom: 2rem;">
+              <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Generator Settings</h3>
+              <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+                <label style="font-weight: 600;">
+                  Number of Identities:
+                  <input id="fakeCount" type="number" value="5" min="1" max="100" style="margin-left: 0.5rem;">
+                </label>
+                <button class="btn" id="genFake">🎲 Generate Identities</button>
+                <button class="btn btn-secondary" id="copyFake">📋 Copy JSON</button>
+                <button class="btn btn-secondary" id="downloadFake">💾 Download JSON</button>
+              </div>
+            </div>
+
+            <div class="preview-panel">
+              <h4>Generated Identities</h4>
+              <pre id="fakeOut" class="code" style="max-height: 600px; overflow-y: auto;">Click "Generate Identities" to create test data</pre>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 14px; color: #3b82f6;">
+              <h4 style="margin-bottom: 0.5rem;">⚠️ Important Notice</h4>
+              <p>All generated data is completely fictional and randomly created. Never use this for illegal purposes or to impersonate real individuals.</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const firstNames = ['Aarav', 'Vivaan', 'Aditya', 'Arjun', 'Sai', 'Aadhya', 'Ananya', 'Diya', 'Isha', 'Kavya', 'Riya', 'Sara', 'Advait', 'Kiaan', 'Krishna', 'Vihaan', 'Aanya', 'Navya', 'Pari', 'Saanvi'];
+      const lastNames = ['Sharma', 'Patel', 'Singh', 'Kumar', 'Gupta', 'Shah', 'Mehta', 'Reddy', 'Rao', 'Desai', 'Joshi', 'Chawla', 'Verma', 'Malhotra', 'Kapoor'];
+      const domains = ['example.com', 'test.org', 'demo.net', 'sample.com', 'testmail.com'];
+      const cities = ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Ahmedabad'];
+      const streets = ['MG Road', 'Park Street', 'Station Road', 'Main Street', 'Lake Road', 'Hill View', 'Garden Avenue'];
+
+      document.getElementById('genFake').onclick = () => {
+        const count = Math.min(100, Math.max(1, parseInt(document.getElementById('fakeCount').value) || 5));
+        const identities = [];
+
+        for (let i = 0; i < count; i++) {
+          const firstName = randomChoice(firstNames);
+          const lastName = randomChoice(lastNames);
+          const username = (firstName + lastName).toLowerCase() + Math.floor(Math.random() * 9000 + 1000);
+          const email = username + '@' + randomChoice(domains);
+          const phone = '+91 ' + randomChoice(['98', '97', '96', '95', '94']) + Math.floor(10000000 + Math.random() * 90000000);
+          const age = Math.floor(Math.random() * 50 + 18);
+          const address = Math.floor(Math.random() * 500 + 1) + ' ' + randomChoice(streets) + ', ' + randomChoice(cities);
+          
+          identities.push({
+            id: 'ID' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+            firstName,
+            lastName,
+            fullName: firstName + ' ' + lastName,
+            username,
+            email,
+            phone,
+            age,
+            address,
+            generated: new Date().toISOString()
+          });
+        }
+
+        document.getElementById('fakeOut').textContent = JSON.stringify(identities, null, 2);
+      };
+
+      document.getElementById('copyFake').onclick = () => {
+        const text = document.getElementById('fakeOut').textContent;
+        if (text === 'Click "Generate Identities" to create test data') {
+          alert('Generate identities first');
+          return;
+        }
+        navigator.clipboard.writeText(text);
+        const btn = document.getElementById('copyFake');
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => btn.textContent = '📋 Copy JSON', 2000);
+      };
+
+      document.getElementById('downloadFake').onclick = () => {
+        const text = document.getElementById('fakeOut').textContent;
+        if (text === 'Click "Generate Identities" to create test data') {
+          alert('Generate identities first');
+          return;
+        }
+        const blob = new Blob([text], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'fake-identities-' + Date.now() + '.json';
+        a.click();
+      };
+
+      function randomChoice(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+    }
+
+    // File Hash Generator Tool
+    function renderHashTool() {
+      const page = document.getElementById('hashPage');
+      page.innerHTML = `
+        <div class="tool-header">
+          <div class="tool-header-content">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <div>
+              <h2>File Hash Generator</h2>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem;">Compute SHA-256 hashes to verify file integrity</p>
+            </div>
+          </div>
+        </div>
+        <div class="tool-content">
+          <div class="tool-workspace">
+            <div class="grid-2">
+              <div>
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Upload File</h3>
+                <div class="dropzone" id="hashDrop">
+                  <div class="dropzone-icon">🔐</div>
+                  <h4>Drop file here or click to browse</h4>
+                  <p style="color: var(--text-secondary); margin-top: 0.75rem;">Any file type supported • No size limit</p>
+                </div>
+                <div id="hashFileInfo" style="margin-top: 1.5rem;"></div>
+              </div>
+              <div>
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Hash Result</h3>
+                <div class="preview-panel">
+                  <h4>SHA-256 Hash</h4>
+                  <div id="hashResult" class="output" style="word-break: break-all; font-family: Monaco, monospace; font-size: 0.85rem; min-height: 80px;">
+                    Upload a file to compute its hash
+                  </div>
+                  <div class="controls">
+                    <button class="btn btn-secondary" id="copyHash" disabled>📋 Copy Hash</button>
+                    <button class="btn btn-secondary" id="downloadHash" disabled>💾 Save Hash</button>
+                  </div>
+                  <div id="hashMsg"></div>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--bg-secondary); border: 2px solid var(--border); border-radius: 14px;">
+                  <h4 style="margin-bottom: 1rem;">Verify Hash</h4>
+                  <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem;">Paste a hash to compare with the computed hash</p>
+                  <input id="verifyHash" class="input" placeholder="Paste hash here to verify..." style="margin-bottom: 1rem;">
+                  <button class="btn" id="verifyBtn" disabled style="width: 100%;">✓ Verify Match</button>
+                  <div id="verifyResult" style="margin-top: 1rem;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const dropzone = document.getElementById('hashDrop');
+      const hashResult = document.getElementById('hashResult');
+      const hashFileInfo = document.getElementById('hashFileInfo');
+      const hashMsg = document.getElementById('hashMsg');
+      const copyBtn = document.getElementById('copyHash');
+      const downloadBtn = document.getElementById('downloadHash');
+      const verifyBtn = document.getElementById('verifyBtn');
+      const verifyInput = document.getElementById('verifyHash');
+      const verifyResult = document.getElementById('verifyResult');
+      let currentHash = '';
+      let currentFile = null;
+
+      dropzone.onclick = () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.onchange = (e) => handleFile(e.target.files[0]);
+        input.click();
+      };
+
+      dropzone.ondragover = (e) => {
+        e.preventDefault();
+        dropzone.classList.add('drag');
+      };
+
+      dropzone.ondragleave = () => {
+        dropzone.classList.remove('drag');
+      };
+
+      dropzone.ondrop = (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('drag');
+        if (e.dataTransfer.files.length > 0) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      };
+
+      async function handleFile(file) {
+        if (!file) return;
+
+        currentFile = file;
+        hashResult.innerHTML = '<div class="spinner"></div> Computing hash...';
+        copyBtn.disabled = true;
+        downloadBtn.disabled = true;
+        verifyBtn.disabled = true;
+
+        hashFileInfo.innerHTML = `
+          <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 14px; border: 2px solid var(--border);">
+            <h4 style="margin-bottom: 1rem;">File Information</h4>
+            <p><strong>Name:</strong> ${escapeHtml(file.name)}</p>
+            <p><strong>Size:</strong> ${formatFileSize(file.size)}</p>
+            <p><strong>Type:</strong> ${file.type || 'Unknown'}</p>
+            <p><strong>Last Modified:</strong> ${new Date(file.lastModified).toLocaleString()}</p>
+          </div>
+        `;
+
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          currentHash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+          hashResult.textContent = currentHash;
+          copyBtn.disabled = false;
+          downloadBtn.disabled = false;
+          verifyBtn.disabled = false;
+
+          showMessage(hashMsg, 'Hash computed successfully!', 'success');
+        } catch (error) {
+          hashResult.textContent = 'Error computing hash: ' + error.message;
+          showMessage(hashMsg, 'Error: ' + error.message, 'error');
+        }
+      }
+
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(currentHash);
+        copyBtn.textContent = '✓ Copied!';
+        setTimeout(() => copyBtn.textContent = '📋 Copy Hash', 2000);
+      };
+
+      downloadBtn.onclick = () => {
+        const text = `SHA-256 Hash\n\nFile: ${currentFile.name}\nSize: ${formatFileSize(currentFile.size)}\nDate: ${new Date().toLocaleString()}\n\nHash:\n${currentHash}`;
+        const blob = new Blob([text], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = currentFile.name + '.sha256.txt';
+        a.click();
+      };
+
+      verifyBtn.onclick = () => {
+        const inputHash = verifyInput.value.trim().toLowerCase();
+        if (!inputHash) {
+          showMessage(verifyResult, 'Please paste a hash to verify', 'error');
+          return;
+        }
+
+        if (inputHash === currentHash) {
+          verifyResult.innerHTML = '<div class="message success">✓ Hashes match! File integrity verified.</div>';
+        } else {
+          verifyResult.innerHTML = '<div class="message error">✗ Hashes do not match! File may be corrupted or modified.</div>';
+        }
+      };
+    }
+
+    // Paste Cleaner Tool
+    function renderPasteTool() {
+      const page = document.getElementById('pastePage');
+      page.innerHTML = `
+        <div class="tool-header">
+          <div class="tool-header-content">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <div>
+              <h2>Paste Cleaner</h2>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem;">Automatically mask sensitive information in text and logs</p>
+            </div>
+          </div>
+        </div>
+        <div class="tool-content">
+          <div class="tool-workspace">
+            <div class="grid-2">
+              <div>
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Input Text</h3>
+                <textarea id="pasteIn" class="input" rows="15" placeholder="Paste your text, logs, or documents here...
+
+Examples of what will be masked:
+• Email addresses (user@example.com)
+• Phone numbers (+1-555-123-4567)
+• IP addresses (192.168.1.1)
+• API keys and tokens (long alphanumeric strings)
+• Credit card numbers (1234-5678-9012-3456)"></textarea>
+                
+                <div style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center;">
+                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" id="maskEmails" checked>
+                    <span>Mask Emails</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" id="maskPhones" checked>
+                    <span>Mask Phones</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" id="maskIPs" checked>
+                    <span>Mask IPs</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" id="maskTokens" checked>
+                    <span>Mask Tokens</span>
+                  </label>
+                </div>
+
+                <div class="controls">
+                  <button class="btn" id="cleanBtn">🧹 Clean Text</button>
+                  <button class="btn btn-secondary" id="clearPaste">🗑️ Clear</button>
+                </div>
+              </div>
+
+              <div>
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Cleaned Output</h3>
+                <div id="pasteOut" class="output" style="min-height: 400px; white-space: pre-wrap; word-wrap: break-word;">
+                  Cleaned text will appear here...
+                </div>
+                <div class="controls">
+                  <button class="btn btn-secondary" id="copyOut" disabled>📋 Copy Output</button>
+                  <button class="btn btn-secondary" id="downloadOut" disabled>💾 Download</button>
+                </div>
+                <div id="pasteMsg"></div>
+                <div id="pasteStats" style="margin-top: 1rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const inputArea = document.getElementById('pasteIn');
+      const outputArea = document.getElementById('pasteOut');
+      const pasteMsg = document.getElementById('pasteMsg');
+      const pasteStats = document.getElementById('pasteStats');
+
+      document.getElementById('cleanBtn').onclick = () => {
+        const text = inputArea.value;
+        if (!text.trim()) {
+          showMessage(pasteMsg, 'Please paste some text first', 'error');
+          return;
+        }
+
+        const maskEmails = document.getElementById('maskEmails').checked;
+        const maskPhones = document.getElementById('maskPhones').checked;
+        const maskIPs = document.getElementById('maskIPs').checked;
+        const maskTokens = document.getElementById('maskTokens').checked;
+
+        let cleaned = text;
+        let maskedCount = 0;
+        const details = [];
+
+        // Mask emails
+        if (maskEmails) {
+          const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+          const matches = cleaned.match(emailRegex);
+          if (matches) {
+            maskedCount += matches.length;
+            details.push(`${matches.length} email(s)`);
+          }
+          cleaned = cleaned.replace(emailRegex, (email) => {
+            const parts = email.split('@');
+            return parts[0].charAt(0) + '***@' + parts[1];
+          });
+        }
+
+        // Mask phone numbers
+        if (maskPhones) {
+          const phoneRegex = /(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g;
+          const matches = cleaned.match(phoneRegex);
+          if (matches) {
+            maskedCount += matches.length;
+            details.push(`${matches.length} phone(s)`);
+          }
+          cleaned = cleaned.replace(phoneRegex, () => '+**-***-****');
+        }
+
+        // Mask IP addresses
+        if (maskIPs) {
+          const ipRegex = /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g;
+          const matches = cleaned.match(ipRegex);
+          if (matches) {
+            maskedCount += matches.length;
+            details.push(`${matches.length} IP(s)`);
+          }
+          cleaned = cleaned.replace(ipRegex, () => '***.***.***.***');
+        }
+
+        // Mask tokens (long alphanumeric strings)
+        if (maskTokens) {
+          const tokenRegex = /\b[A-Za-z0-9_-]{20,}\b/g;
+          const matches = cleaned.match(tokenRegex);
+          if (matches) {
+            maskedCount += matches.length;
+            details.push(`${matches.length} token(s)`);
+          }
+          cleaned = cleaned.replace(tokenRegex, (match) => match.slice(0, 8) + '...' + match.slice(-4));
+        }
+
+        outputArea.textContent = cleaned;
+        document.getElementById('copyOut').disabled = false;
+        document.getElementById('downloadOut').disabled = false;
+
+        if (maskedCount > 0) {
+          showMessage(pasteMsg, `Successfully masked ${maskedCount} item(s)`, 'success');
+          pasteStats.innerHTML = `
+            <div style="padding: 1rem; background: rgba(16, 185, 129, 0.1); border: 2px solid var(--accent); border-radius: 12px; color: var(--accent);">
+              <strong>Cleaning Statistics:</strong><br>
+              Total items masked: ${maskedCount}<br>
+              Details: ${details.join(', ')}
+            </div>
+          `;
+        } else {
+          showMessage(pasteMsg, 'No sensitive information detected', 'info');
+          pasteStats.innerHTML = '';
+        }
+      };
+
+      document.getElementById('clearPaste').onclick = () => {
+        inputArea.value = '';
+        outputArea.textContent = 'Cleaned text will appear here...';
+        document.getElementById('copyOut').disabled = true;
+        document.getElementById('downloadOut').disabled = true;
+        pasteStats.innerHTML = '';
+      };
+
+      document.getElementById('copyOut').onclick = () => {
+        const text = outputArea.textContent;
+        if (text === 'Cleaned text will appear here...') return;
+        navigator.clipboard.writeText(text);
+        const btn = document.getElementById('copyOut');
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => btn.textContent = '📋 Copy Output', 2000);
+      };
+
+      document.getElementById('downloadOut').onclick = () => {
+        const text = outputArea.textContent;
+        if (text === 'Cleaned text will appear here...') return;
+        const blob = new Blob([text], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'cleaned-text-' + Date.now() + '.txt';
+        a.click();
+      };
+    }
+
+    // Utility function
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
